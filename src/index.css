@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 200 20% 98%;
+    --foreground: 200 25% 10%;
+
+    --card: 200 15% 96%;
+    --card-foreground: 200 25% 10%;
+
+    --popover: 200 15% 96%;
+    --popover-foreground: 200 25% 10%;
+
+    --primary: 186 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 15% 92%;
+    --secondary-foreground: 200 25% 15%;
+
+    --muted: 200 12% 90%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 186 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 186 72% 38%;
+
+    --radius: 0.75rem;
+
+    --sidebar-bg: 200 18% 95%;
+    --sidebar-fg: 200 15% 30%;
+    --sidebar-hover: 186 30% 90%;
+    --sidebar-active: 186 72% 38%;
+
+    --chat-user: 186 72% 38%;
+    --chat-user-fg: 0 0% 100%;
+    --chat-ai: 200 15% 94%;
+    --chat-ai-fg: 200 25% 10%;
+
+    --glow: 186 72% 38%;
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 200 15% 92%;
+
+    --card: 210 22% 12%;
+    --card-foreground: 200 15% 92%;
+
+    --popover: 210 22% 12%;
+    --popover-foreground: 200 15% 92%;
+
+    --primary: 186 72% 48%;
+    --primary-foreground: 210 25% 5%;
+
+    --secondary: 210 20% 16%;
+    --secondary-foreground: 200 15% 85%;
+
+    --muted: 210 18% 18%;
+    --muted-foreground: 200 10% 55%;
+
+    --accent: 186 60% 50%;
+    --accent-foreground: 210 25% 5%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 18%;
+    --input: 210 18% 20%;
+    --ring: 186 72% 48%;
+
+    --sidebar-bg: 210 25% 10%;
+    --sidebar-fg: 200 12% 70%;
+    --sidebar-hover: 210 20% 16%;
+    --sidebar-active: 186 72% 48%;
+
+    --chat-user: 186 72% 48%;
+    --chat-user-fg: 210 25% 5%;
+    --chat-ai: 210 22% 14%;
+    --chat-ai-fg: 200 15% 90%;
+
+    --glow: 186 72% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow) / 0.15), 0 0 60px hsl(var(--glow) / 0.05);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.3);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 999px;
+  }
+}
